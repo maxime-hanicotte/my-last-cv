@@ -7,21 +7,20 @@ Gem::Specification.new do |spec|
   spec.email         = ["max_hanicotte@msn.com"]
 
   spec.summary       = "Generate your CV from Markdown to PDF"
-  spec.description   = "MyLastCV turns a Markdown CV into a styled PDF using Prawn. "\
+  spec.description   = "MyLastCV turns a Markdown CV into a styled PDF using Gamba. "\
                        "Configurable styles (fonts, sizes, margins, accent color) and "\
                        "project-level custom fonts support."
 
   spec.homepage      = "https://www.maxime.hanicotte.net/my-last-cv/"
   spec.licenses       = ["GPL-3.0-or-later"]
-  spec.required_ruby_version = ">= 3.0"
+  spec.required_ruby_version = ">= 3.3"
 
-  spec.files         = Dir.glob("lib/**/*.rb") + Dir.glob("fonts/*.{ttf,otf}") + ["exe/my_last_cv", "README.md"]
+  spec.files         = Dir.glob("lib/**/*.rb") + Dir.glob("fonts/*.{ttf,otf}") + ["fonts/FONT-AWESOME-LICENSE", "exe/my_last_cv", "README.md"]
   spec.bindir        = "exe"
   spec.executables   = ["my_last_cv"]
   spec.require_paths = ["lib"]
 
-  spec.add_runtime_dependency "prawn", "~> 2.5"
-  spec.add_runtime_dependency "prawn-icon", "~> 4.1"
+  spec.add_runtime_dependency "gamba", "~> 4.8"
 
   spec.add_development_dependency "rake", "~> 13.3"
   spec.add_development_dependency "rspec", "~> 3.13"

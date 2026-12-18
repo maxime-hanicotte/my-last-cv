@@ -30,6 +30,7 @@ RSpec.describe 'MyLastCV integration' do
       # Jane Doe
       An *italic* introduction.
       website: [Portfolio](https://example.com)
+      github: [GitHub](https://github.com/example)
 
       ## Experience
       Paragraph with **bold**, *italic*, ***bold italic***, and `code`.
@@ -50,9 +51,14 @@ RSpec.describe 'MyLastCV integration' do
         MyLastCV.generate(input_path, output_path, style: style)
       end.not_to raise_error
 
-      pdf = File.binread(output_path)
-      expect(pdf).to include('https://example.com')
-      expect(pdf).to include('https://example.com/features')
+      pdf = Gamba::PDF::Core::Reader.new(File.binread(output_path))
+      links = pdf.pages.flat_map do |_, page|
+        Array(pdf.resolve(page[:Annots])).filter_map do |annotation|
+          action = pdf.resolve(pdf.resolve(annotation)[:A])
+          action[:URI] if action
+        end
+      end
+      expect(links).to include('https://example.com', 'https://example.com/features', 'https://github.com/example')
     end
   end
 end

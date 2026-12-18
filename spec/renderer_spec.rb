@@ -4,11 +4,10 @@ require 'tmpdir'
 RSpec.describe MyLastCV::Renderer do
   let(:fake_pdf) do
     Class.new do
-      attr_reader :text_calls, :icon_calls, :font_families
+      attr_reader :text_calls, :font_families
 
       def initialize
         @text_calls = []
-        @icon_calls = []
         @font_families = {}
         @fill_color = '000000'
         @stroke_color = '000000'
@@ -20,10 +19,6 @@ RSpec.describe MyLastCV::Renderer do
 
       def text(content, **options)
         @text_calls << [content, options]
-      end
-
-      def icon(content, **options)
-        @icon_calls << [content, options]
       end
 
       def fill_color(value = nil)
@@ -66,7 +61,8 @@ RSpec.describe MyLastCV::Renderer do
       contact: {
         'name' => 'Jean Dupont',
         'title' => 'Développeur',
-        'website' => '[Portfolio](https://example.com)'
+        'website' => '[Portfolio](https://example.com)',
+        'github' => '[GitHub](https://github.com/example)'
       },
       intro: ['*Développeur* avec **10 ans d’expérience**', 'Intro **importante**'],
       sections: [
@@ -87,18 +83,17 @@ RSpec.describe MyLastCV::Renderer do
 
     described_class.new(parsed_cv).to_pdf('/tmp/cv.pdf')
 
-    expect(fake_pdf.icon_calls).to include(
+    expect(fake_pdf.text_calls).to include(
       [
-        a_string_including('<link href="https://example.com">Portfolio</link>'),
-        hash_including(inline_format: true)
+        a_string_including('<font name="fas">', '<link href="https://example.com">Portfolio</link>'),
+        hash_including(size: kind_of(Numeric), inline_format: true)
+      ],
+      [
+        a_string_including('<font name="fab">', '<link href="https://github.com/example">GitHub</link>'),
+        hash_including(size: kind_of(Numeric), inline_format: true)
       ]
     )
-    expect(fake_pdf.icon_calls).to contain_exactly(
-      [
-        a_string_including('<link href="https://example.com">Portfolio</link>'),
-        hash_including(inline_format: true)
-      ]
-    )
+    expect(fake_pdf.text_calls.count { |content, _| content.start_with?('<font name="fa') }).to eq(2)
     expect(fake_pdf.text_calls).to include(
       ['Intro <b>importante</b>', hash_including(size: kind_of(Numeric), leading: 2, inline_format: true)],
       ['Texte avec <i>italique</i>', hash_including(size: kind_of(Numeric), leading: 2, inline_format: true)]
