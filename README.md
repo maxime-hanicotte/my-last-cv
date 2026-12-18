@@ -4,7 +4,7 @@ A Ruby gem and command-line tool that generates a styled PDF CV from Markdown.
 
 ## Requirements
 
-Ruby 3.0 or later.
+Ruby 3.3 or later.
 
 ## Installation
 
@@ -102,8 +102,8 @@ MyLastCV.generate("cv.md", "output/cv.pdf", style: style)
 
 `MyLastCV::Style` defaults to Helvetica, sizes `18`, `12`, and `10`, a page
 margin of `48`, and a black accent color (`000000`). `page_options` is passed to
-`Prawn::Document`, so Prawn page settings such as `page_size` and `layout` can
-also be supplied.
+Gamba's Prawn-compatible `Prawn::Document`, so page settings such as
+`page_size` and `layout` can also be supplied.
 
 ## Custom fonts
 

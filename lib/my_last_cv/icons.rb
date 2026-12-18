@@ -1,14 +1,14 @@
 module MyLastCV
   module Icons
     MAP = {
-      name: "fas-user",
-      title: "fas-briefcase",
-      email: "fas-envelope",
-      phone: "fas-phone",
-      linkedin: "fab-linkedin",
-      github: "fab-github",
-      website: "fas-globe",
-      location: "fas-location-dot"
+      name: ["fas", "\uf007"],
+      title: ["fas", "\uf0b1"],
+      email: ["fas", "\uf0e0"],
+      phone: ["fas", "\uf095"],
+      linkedin: ["fab", "\uf08c"],
+      github: ["fab", "\uf09b"],
+      website: ["fas", "\uf0ac"],
+      location: ["fas", "\uf3c5"]
     }.freeze
   end
 end

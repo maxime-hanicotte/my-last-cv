@@ -1,5 +1,4 @@
-require 'prawn'
-require 'prawn/icon'
+require 'gamba/prawn'
 require 'fileutils'
 require_relative 'icons'
 require_relative 'inline'
@@ -35,6 +34,12 @@ module MyLastCV
     end
 
     def register_fonts(pdf)
+      bundled_fonts = File.expand_path("../../fonts", __dir__)
+      pdf.font_families.update(
+        "fas" => { normal: File.join(bundled_fonts, "fa-solid.ttf") },
+        "fab" => { normal: File.join(bundled_fonts, "fa-brands.ttf") }
+      )
+
       fonts_dir = resolved_fonts_dir
       return unless fonts_dir
 
@@ -65,8 +70,9 @@ module MyLastCV
       contact.each do |key, value|
         next if redundant_contact_field?(key, value)
 
-        icon = "<icon size=\"#{@style.body_size}\">#{MyLastCV::Icons::MAP[key.to_sym]}</icon>"
-        pdf.icon("#{icon}  #{Inline.parse(value)}", inline_format: true)
+        family, glyph = MyLastCV::Icons::MAP.fetch(key.to_sym)
+        icon = "<font name=\"#{family}\">#{glyph}</font>"
+        pdf.text("#{icon}  #{Inline.parse(value)}", size: @style.body_size, inline_format: true)
       end
 
       pdf.move_down 2
